@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxeVibe Furniture | Premium High-End Experience</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --bg-dark: #09090b;
+            --bg-card: #18181b;
+            --teal-primary: #14b8a6;
+            --teal-hover: #0d9488;
+            --text-light: #f4f4f5;
+            --text-muted: #a1a1aa;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        .navbar {
+            background-color: rgba(9, 9, 11, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 1.5rem 0;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            letter-spacing: -1px;
+            font-size: 1.5rem;
+            color: var(--text-light) !important;
+        }
+
+        .nav-link {
+            color: var(--text-muted) !important;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--teal-primary) !important;
+        }
+
+        .btn-teal {
+            background-color: var(--teal-primary);
+            color: var(--bg-dark);
+            font-weight: 700;
+            border-radius: 50px;
+            padding: 0.75rem 2rem;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-teal:hover {
+            background-color: var(--teal-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(20, 184, 166, 0.2);
+        }
+
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding-top: 80px;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            opacity: 0.4;
+            background-size: cover;
+            background-position: center;
+            transition: background-image 1s ease-in-out;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, var(--bg-dark), transparent);
+            z-index: -1;
+        }
+
+        .hero-title {
+            font-size: 5rem;
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: -2px;
+            margin-bottom: 2rem;
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, #2dd4bf, #059669);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .feature-card {
+            background-color: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            border-color: var(--teal-primary);
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            width: 64px;
+            height: 64px;
+            background-color: rgba(255, 255, 255, 0.03);
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: var(--teal-primary);
+        }
+
+        .product-card {
+            background-color: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 1.5rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--teal-primary);
+        }
+
+        .product-image-wrapper {
+            position: relative;
+            height: 300px;
+            overflow: hidden;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.1);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-category {
+            color: var(--teal-primary);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-light);
+        }
+
+        .footer {
+            background-color: #000;
+            padding: 5rem 0 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .cart-badge {
+            background-color: var(--teal-primary);
+            color: var(--bg-dark);
+            font-size: 0.7rem;
+            padding: 0.2rem 0.4rem;
+            border-radius: 50%;
+            position: absolute;
+            top: -5px;
+            right: -10px;
+        }
+
+        .bg-teal { background-color: var(--teal-primary) !important; }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 3.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">LUXEVIBE</a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i data-lucide="menu" class="text-white"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-4">
+                    <a href="cart.html" class="position-relative text-white text-decoration-none">
+                        <i data-lucide="shopping-cart"></i>
+                        <span id="cart-count" class="cart-badge" style="display: none;">0</span>
+                    </a>
+                    <a href="shop.html" class="btn btn-teal d-none d-lg-block">Shop Now</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div id="hero-bg" class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <span class="badge rounded-pill bg-teal text-dark px-3 py-2 mb-4 text-uppercase fw-bold tracking-widest" style="font-size: 0.7rem;">Featured Collection 2026</span>
+                    <h1 class="hero-title">Elegance in <br><span class="text-gradient">Every Detail.</span></h1>
+                    <p class="lead text-muted mb-5 max-w-lg">Discover our curated collection of premium furniture designed to transform your living space into a sanctuary of style and comfort.</p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="shop.html" class="btn btn-teal px-5 py-3">Shop Collection <i data-lucide="arrow-right" class="ms-2"></i></a>
+                        <button class="btn btn-outline-light rounded-pill px-5 py-3 border-secondary">Watch Story <i data-lucide="play" class="ms-2"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="py-5 border-bottom border-secondary border-opacity-10">
+        <div class="container py-5">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i data-lucide="award"></i></div>
+                        <h3>Premium Quality</h3>
+                        <p class="text-muted">Crafted with the finest materials for lasting durability and timeless appeal.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i data-lucide="truck"></i></div>
+                        <h3>Fast Delivery</h3>
+                        <p class="text-muted">Free worldwide shipping on all orders over $500 with real-time tracking.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i data-lucide="shield-check"></i></div>
+                        <h3>Secure Payment</h3>
+                        <p class="text-muted">Your security is our priority with encrypted payments and fraud protection.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="py-5">
+        <div class="container py-5">
+            <div class="d-flex justify-content-between align-items-end mb-5">
+                <div>
+                    <span class="text-teal-primary text-uppercase fw-bold tracking-widest small d-block mb-2">Our Favorites</span>
+                    <h2 class="display-5 fw-bold">Featured <span class="text-muted">Masterpieces</span></h2>
+                </div>
+                <a href="shop.html" class="text-muted text-decoration-none fw-bold small text-uppercase tracking-widest hover-teal">View All <i data-lucide="chevron-right" class="ms-1"></i></a>
+            </div>
+            <div class="row g-4" id="featured-products">
+                <!-- Products will be injected here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Banner -->
+    <section class="py-5">
+        <div class="container">
+            <div class="rounded-5 overflow-hidden position-relative" style="height: 500px;">
+                <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&q=80&w=2000" class="w-100 h-100 object-fit-cover" alt="Banner">
+                <div class="position-absolute inset-0 bg-dark bg-opacity-50 d-flex align-items-center justify-content-center text-center p-4">
+                    <div class="max-w-2xl">
+                        <h2 class="display-4 fw-bold mb-4">Transform Your Home Into a <br><span class="text-teal-primary">Work of Art.</span></h2>
+                        <p class="lead mb-5">Join our newsletter and get 15% off your first order. Stay updated with our latest designs.</p>
+                        <div class="input-group max-w-md mx-auto">
+                            <input type="email" class="form-control bg-dark border-secondary text-white rounded-pill-start px-4" placeholder="Enter your email">
+                            <button class="btn btn-teal rounded-pill-end px-4">Join</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-5 mb-5">
+                <div class="col-lg-4">
+                    <h3 class="fw-bold mb-4">LUXEVIBE</h3>
+                    <p class="text-muted">Premium furniture for modern living. We believe that every home deserves a touch of luxury and elegance.</p>
+                    <div class="d-flex gap-3 mt-4">
+                        <a href="#" class="text-muted hover-teal"><i data-lucide="instagram"></i></a>
+                        <a href="#" class="text-muted hover-teal"><i data-lucide="facebook"></i></a>
+                        <a href="#" class="text-muted hover-teal"><i data-lucide="twitter"></i></a>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h5 class="fw-bold mb-4">Shop</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="shop.html" class="text-muted text-decoration-none hover-teal">All Products</a></li>
+                        <li class="mb-2"><a href="shop.html?cat=Living Room" class="text-muted text-decoration-none hover-teal">Living Room</a></li>
+                        <li class="mb-2"><a href="shop.html?cat=Dining" class="text-muted text-decoration-none hover-teal">Dining</a></li>
+                        <li class="mb-2"><a href="shop.html?cat=Bedroom" class="text-muted text-decoration-none hover-teal">Bedroom</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h5 class="fw-bold mb-4">Company</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="about.html" class="text-muted text-decoration-none hover-teal">About Us</a></li>
+                        <li class="mb-2"><a href="contact.html" class="text-muted text-decoration-none hover-teal">Contact</a></li>
+                        <li class="mb-2"><a href="#" class="text-muted text-decoration-none hover-teal">Careers</a></li>
+                        <li class="mb-2"><a href="#" class="text-muted text-decoration-none hover-teal">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-4">Newsletter</h5>
+                    <p class="text-muted">Subscribe to receive updates, access to exclusive deals, and more.</p>
+                    <div class="input-group">
+                        <input type="email" class="form-control bg-dark border-secondary text-white" placeholder="Email Address">
+                        <button class="btn btn-teal">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <div class="border-top border-secondary border-opacity-10 pt-4 text-center">
+                <p class="text-muted small mb-0">&copy; 2026 LuxeVibe Furniture. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Hero Carousel Logic
+        const heroBg = document.getElementById('hero-bg');
+        const heroProducts = PRODUCTS.slice(0, 5);
+        let currentHeroIndex = 0;
+
+        function updateHero() {
+            heroBg.style.backgroundImage = `url(${heroProducts[currentHeroIndex].image})`;
+            currentHeroIndex = (currentHeroIndex + 1) % heroProducts.length;
+        }
+
+        updateHero();
+        setInterval(updateHero, 5000);
+
+        // Featured Products Injection
+        const featuredContainer = document.getElementById('featured-products');
+        PRODUCTS.slice(0, 3).forEach(product => {
+            const productHtml = `
+                <div class="col-md-4">
+                    <div class="product-card">
+                        <div class="product-image-wrapper">
+                            <img src="${product.image}" class="product-image" alt="${product.name}">
+                        </div>
+                        <div class="product-info">
+                            <span class="product-category">${product.category}</span>
+                            <h3 class="product-title">${product.name}</h3>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="product-price">$${product.price}</span>
+                                <button onclick="addToCart(${JSON.stringify(product).replace(/"/g, '&quot;')})" class="btn btn-teal btn-sm rounded-pill">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            featuredContainer.insertAdjacentHTML('beforeend', productHtml);
+        });
+    </script>
+</body>
+</html>

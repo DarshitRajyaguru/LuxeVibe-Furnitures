@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | LuxeVibe Furniture</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --bg-dark: #09090b;
+            --bg-card: #18181b;
+            --teal-primary: #14b8a6;
+            --teal-hover: #0d9488;
+            --text-light: #f4f4f5;
+            --text-muted: #a1a1aa;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        .navbar {
+            background-color: rgba(9, 9, 11, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 1.5rem 0;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            letter-spacing: -1px;
+            font-size: 1.5rem;
+            color: var(--text-light) !important;
+        }
+
+        .nav-link {
+            color: var(--text-muted) !important;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--teal-primary) !important;
+        }
+
+        .btn-teal {
+            background-color: var(--teal-primary);
+            color: var(--bg-dark);
+            font-weight: 700;
+            border-radius: 50px;
+            padding: 0.75rem 2rem;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-teal:hover {
+            background-color: var(--teal-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(20, 184, 166, 0.2);
+        }
+
+        .form-control, .form-select {
+            background-color: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-light);
+            border-radius: 0.75rem;
+            padding: 0.75rem 1rem;
+        }
+
+        .form-control:focus, .form-select:focus {
+            background-color: var(--bg-card);
+            border-color: var(--teal-primary);
+            color: var(--text-light);
+            box-shadow: none;
+        }
+
+        .summary-card {
+            background-color: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 1.5rem;
+            padding: 2rem;
+        }
+
+        .cart-badge {
+            background-color: var(--teal-primary);
+            color: var(--bg-dark);
+            font-size: 0.7rem;
+            padding: 0.2rem 0.4rem;
+            border-radius: 50%;
+            position: absolute;
+            top: -5px;
+            right: -10px;
+        }
+
+        .bg-teal { background-color: var(--teal-primary) !important; }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">LUXEVIBE</a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i data-lucide="menu" class="text-white"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-4">
+                    <a href="cart.html" class="position-relative text-white text-decoration-none">
+                        <i data-lucide="shopping-cart"></i>
+                        <span id="cart-count" class="cart-badge" style="display: none;">0</span>
+                    </a>
+                    <a href="shop.html" class="btn btn-teal d-none d-lg-block">Shop Now</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Checkout Section -->
+    <section class="py-5 mt-5">
+        <div class="container py-5">
+            <h1 class="display-4 fw-bold mb-5">Checkout</h1>
+            
+            <div class="row g-5">
+                <div class="col-lg-8">
+                    <form id="checkout-form" onsubmit="handleCheckout(event)">
+                        <h3 class="fw-bold mb-4">Shipping Information</h3>
+                        <div class="row g-3 mb-5">
+                            <div class="col-md-6">
+                                <label class="form-label text-muted small fw-bold text-uppercase">First Name</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-muted small fw-bold text-uppercase">Last Name</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label text-muted small fw-bold text-uppercase">Email Address</label>
+                                <input type="email" class="form-control" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label text-muted small fw-bold text-uppercase">Address</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-muted small fw-bold text-uppercase">City</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label text-muted small fw-bold text-uppercase">State</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label text-muted small fw-bold text-uppercase">Zip Code</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                        </div>
+
+                        <h3 class="fw-bold mb-4">Payment Method</h3>
+                        <div class="row g-3 mb-5">
+                            <div class="col-12">
+                                <label class="form-label text-muted small fw-bold text-uppercase">Card Number</label>
+                                <input type="text" class="form-control" placeholder="0000 0000 0000 0000" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-muted small fw-bold text-uppercase">Expiry Date</label>
+                                <input type="text" class="form-control" placeholder="MM/YY" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-muted small fw-bold text-uppercase">CVV</label>
+                                <input type="text" class="form-control" placeholder="000" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-teal w-100 py-3">Place Order</button>
+                    </form>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="summary-card">
+                        <h3 class="fw-bold mb-4">Your Order</h3>
+                        <div id="order-items" class="mb-4">
+                            <!-- Order items will be injected here -->
+                        </div>
+                        <div class="d-flex justify-content-between mb-3">
+                            <span class="text-muted">Subtotal</span>
+                            <span id="subtotal">$0.00</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-4 pb-4 border-bottom border-secondary border-opacity-20">
+                            <span class="text-muted">Tax</span>
+                            <span id="tax">$0.00</span>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span class="h5 fw-bold mb-0">Total</span>
+                            <span class="h5 fw-bold mb-0" id="total">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="border-top border-secondary border-opacity-10 pt-4 text-center">
+                <p class="text-muted small mb-0">&copy; 2026 LuxeVibe Furniture. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/cart.js"></script>
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        const orderItemsEl = document.getElementById('order-items');
+        const subtotalEl = document.getElementById('subtotal');
+        const taxEl = document.getElementById('tax');
+        const totalEl = document.getElementById('total');
+
+        function renderOrderSummary() {
+            const cart = getCart();
+            orderItemsEl.innerHTML = '';
+            
+            if (cart.length === 0) {
+                window.location.href = 'shop.html';
+                return;
+            }
+
+            let subtotal = 0;
+            cart.forEach(item => {
+                subtotal += item.price * item.quantity;
+                const itemHtml = `
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="text-muted small">${item.name} x ${item.quantity}</span>
+                        <span class="small">$${(item.price * item.quantity).toFixed(2)}</span>
+                    </div>
+                `;
+                orderItemsEl.insertAdjacentHTML('beforeend', itemHtml);
+            });
+            
+            const tax = subtotal * 0.08;
+            const total = subtotal + tax;
+            
+            subtotalEl.textContent = `$${subtotal.toFixed(2)}`;
+            taxEl.textContent = `$${tax.toFixed(2)}`;
+            totalEl.textContent = `$${total.toFixed(2)}`;
+        }
+
+        function handleCheckout(event) {
+            event.preventDefault();
+            clearCart();
+            window.location.href = 'thank-you.html';
+        }
+
+        document.addEventListener('DOMContentLoaded', renderOrderSummary);
+    </script>
+</body>
+</html>
